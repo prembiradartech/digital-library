@@ -6,17 +6,22 @@ import Login from "./Login";
 import BookCard from "./BookCard";
 import MyBooks from "./MyBooks";
 import AdminDashboard from "./AdminDashboard";
+import Welcome from "./Welcome";
 
 export default function App() {
   const [books, setBooks] = useState([]);
   const [search, setSearch] = useState("");
   const [error, setError] = useState("");
   const [showLogin, setShowLogin] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [entered, setEntered] = useState(
+    () => sessionStorage.getItem("entered") === "yes",
+  );
   const [user, setUser] = useState(() =>
     JSON.parse(sessionStorage.getItem("user")),
   );
 
-  useEffect(() => {
+  const loadBooks = () =>
     api
       .get("/books", { params: { search } })
       .then((res) => {
@@ -24,31 +29,56 @@ export default function App() {
         setError("");
       })
       .catch(() => setError("Could not load books. Check the backend."));
+
+  useEffect(() => {
+    loadBooks();
   }, [search]);
 
   const logout = () => {
     sessionStorage.clear();
     setUser(null);
+    setEntered(false);
   };
+
+  if (!entered)
+    return (
+      <Welcome
+        onEnter={() => {
+          sessionStorage.setItem("entered", "yes");
+          setEntered(true);
+        }}
+      />
+    );
 
   return (
     <>
       <nav className="navbar">
         <div className="logo">📚 Digital Library</div>
         <div className="nav-links">
-          <a href="#top">Home</a>
-          <a href="#books">Books</a>
           {user ?
-            <>
-              <span>👤 {user.name}</span>
-              <button className="btn" onClick={logout}>
-                Logout
-              </button>
-            </>
+            <span>👤 {user.name}</span>
           : <button className="btn auth-btn" onClick={() => setShowLogin(true)}>
               Login
             </button>
           }
+          <div className="dropdown">
+            <button className="btn" onClick={() => setMenuOpen(!menuOpen)}>
+              ☰ Menu
+            </button>
+            {menuOpen && (
+              <div className="dropdown-menu" onClick={() => setMenuOpen(false)}>
+                <a href="#top">🏠 Home</a>
+                <a href="#books">📖 Books</a>
+                {user && user.role !== "admin" && (
+                  <a href="#mybooks">📘 My Books</a>
+                )}
+                {user?.role === "admin" && (
+                  <a href="#admin">🛠️ Admin Dashboard</a>
+                )}
+                {user && <button onClick={logout}>🚪 Logout</button>}
+              </div>
+            )}
+          </div>
         </div>
       </nav>
 
@@ -86,34 +116,17 @@ export default function App() {
             book={book}
             user={user}
             onLogin={() => setShowLogin(true)}
-            onBorrowed={() =>
-              api
-                .get("/books", { params: { search } })
-                .then((res) => setBooks(res.data))
-            }
+            onBorrowed={loadBooks}
           />
         ))}
       </div>
+
       {user && user.role !== "admin" && (
-        <MyBooks
-          key={user._id}
-          books={books}
-          onReturned={() =>
-            api
-              .get("/books", { params: { search } })
-              .then((res) => setBooks(res.data))
-          }
-        />
+        <MyBooks key={user._id} books={books} onReturned={loadBooks} />
       )}
+
       {user?.role === "admin" && (
-        <AdminDashboard
-          books={books}
-          onChanged={() =>
-            api
-              .get("/books", { params: { search } })
-              .then((res) => setBooks(res.data))
-          }
-        />
+        <AdminDashboard books={books} onChanged={loadBooks} />
       )}
     </>
   );

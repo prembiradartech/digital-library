@@ -1,3 +1,5 @@
+/** @format */
+
 import { useEffect, useState } from "react";
 import api from "./api";
 
@@ -68,12 +70,12 @@ export default function AdminDashboard({ books, onChanged }) {
   };
 
   const statusOf = (r) =>
-    r.status === "borrowed" && new Date(r.dueDate) < new Date()
-      ? "overdue"
-      : r.status;
+    r.status === "borrowed" && new Date(r.dueDate) < new Date() ?
+      "overdue"
+    : r.status;
 
   return (
-    <section style={{ padding: "30px 6%" }}>
+    <section id="admin" style={{ padding: "30px 6%" }}>
       <style>{styles}</style>
       <h2>🛠️ Admin Dashboard</h2>
 
@@ -89,7 +91,9 @@ export default function AdminDashboard({ books, onChanged }) {
             onChange={change}
           />
         ))}
-        <button className="btn" onClick={addBook}>Add Book</button>
+        <button className="btn" onClick={addBook}>
+          Add Book
+        </button>
         {message && <p style={{ marginTop: 10 }}>{message}</p>}
       </div>
 
@@ -103,8 +107,7 @@ export default function AdminDashboard({ books, onChanged }) {
                 {b.author}
               </p>
               <span
-                className={`pill ${b.availableCopies > 0 ? "returned" : "overdue"}`}
-              >
+                className={`pill ${b.availableCopies > 0 ? "returned" : "overdue"}`}>
                 {b.availableCopies} of {b.totalCopies} available
               </span>
               <button className="del-btn" onClick={() => removeBook(b._id)}>

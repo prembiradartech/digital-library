@@ -125,3 +125,58 @@ input {
   text-decoration: underline;
   cursor: pointer;
 }
+.welcome {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 20px;
+}
+.welcome-box h1 {
+  font-size: 3rem;
+  margin: 12px 0;
+  background: linear-gradient(90deg, #a78bfa, #f472b6, #fbbf24);
+  background-clip: text;
+  color: transparent;
+}
+.welcome-box p {
+  color: #b4b4c7;
+  margin-bottom: 28px;
+}
+html {
+  scroll-behavior: smooth;
+}
+.dropdown {
+  position: relative;
+}
+.dropdown-menu {
+  position: absolute;
+  right: 0;
+  top: 54px;
+  min-width: 210px;
+  background: #17132b;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 14px;
+  padding: 8px;
+  z-index: 20;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+.dropdown-menu a,
+.dropdown-menu button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: none;
+  border: none;
+  color: #f4f4f8;
+  font:
+    500 1rem "Poppins",
+    sans-serif;
+  cursor: pointer;
+}
+.dropdown-menu a:hover,
+.dropdown-menu button:hover {
+  background: rgba(167, 139, 250, 0.2);
+}

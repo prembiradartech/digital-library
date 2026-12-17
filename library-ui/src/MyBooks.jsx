@@ -48,7 +48,7 @@ export default function MyBooks({ books, onReturned }) {
   };
 
   return (
-    <section style={{ padding: "30px 6%" }}>
+    <section id="mybooks" style={{ padding: "30px 6%" }}>
       <h2>📘 My Books</h2>
 
       <div style={{ maxWidth: 260, marginTop: 16 }}>
