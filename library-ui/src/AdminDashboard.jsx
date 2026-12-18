@@ -34,12 +34,18 @@ export default function AdminDashboard({ books, onChanged }) {
   const [form, setForm] = useState(empty);
   const [borrows, setBorrows] = useState([]);
   const [message, setMessage] = useState("");
+  const [stats, setStats] = useState(null);
 
   useEffect(() => {
     api
       .get("/borrows")
       .then((res) => setBorrows(res.data))
       .catch(() => setMessage("Please log in again"));
+
+    api
+      .get("/stats")
+      .then((res) => setStats(res.data))
+      .catch((err) => console.log(err));
   }, []);
 
   const change = (e) => setForm({ ...form, [e.target.name]: e.target.value });
@@ -99,6 +105,44 @@ export default function AdminDashboard({ books, onChanged }) {
         ))}
       </div>
 
+      {stats && (
+        <>
+          <div
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              gap: 16,
+              marginTop: 16,
+            }}>
+            {[
+              ["👥 Readers", stats.totalReaders],
+              ["⭐ Reviews", stats.totalReviews],
+              ["📖 Currently Borrowed", stats.currentlyBorrowed],
+              ["⚠️ Overdue", stats.overdue],
+            ].map(([label, value]) => (
+              <div
+                key={label}
+                className="card"
+                style={{ flex: "1 1 160px", textAlign: "center" }}>
+                <p>{label}</p>
+                <h2>{value}</h2>
+              </div>
+            ))}
+          </div>
+
+          <div className="card" style={{ marginTop: 16 }}>
+            <h3 style={{ marginBottom: 12 }}>🏆 Most Borrowed Books</h3>
+            {stats.topBooks.length === 0 ?
+              <p>No borrows yet.</p>
+            : stats.topBooks.map((b, i) => (
+                <p key={b.title} style={{ margin: "6px 0" }}>
+                  {i + 1}. <b>{b.title}</b> ({b.times} borrowed)
+                </p>
+              ))
+            }
+          </div>
+        </>
+      )}
       <div className="card" style={{ maxWidth: 420, marginTop: 16 }}>
         <h3 style={{ marginBottom: 12 }}>Add a Book</h3>
         {[
