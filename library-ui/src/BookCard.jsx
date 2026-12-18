@@ -117,6 +117,16 @@ export default function BookCard({ book, user, onLogin, onBorrowed }) {
         }}>
         {showDetails ? "Hide Details" : "View Details"}
       </button>
+      {book.readUrl && (
+        <a
+          className="btn"
+          href={book.readUrl}
+          target="_blank"
+          rel="noreferrer"
+          style={{ display: "inline-block", margin: "0 0 12px 0" }}>
+          📖 Read Online
+        </a>
+      )}
       {showDetails && (
         <div>
           <p>{book.description || "No description yet."}</p>

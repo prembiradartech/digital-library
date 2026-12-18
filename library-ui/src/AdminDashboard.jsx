@@ -151,6 +151,7 @@ export default function AdminDashboard({ books, onChanged }) {
           "category",
           "totalCopies",
           "coverUrl",
+          "readUrl",
           "description",
         ].map((f) => (
           <input

@@ -12,6 +12,7 @@ const bookSchema = new mongoose.Schema(
     pdfUrl: { type: String, default: "" },
     publishedYear: { type: Number },
     coverUrl: { type: String, default: "" },
+    readUrl: { type: String, default: "" },
     description: { type: String, default: "" },
     totalCopies: { type: Number, default: 3, min: 1 },
     availableCopies: { type: Number, default: 3, min: 0 },
