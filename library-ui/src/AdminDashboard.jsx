@@ -78,16 +78,43 @@ export default function AdminDashboard({ books, onChanged }) {
     <section id="admin" style={{ padding: "30px 6%" }}>
       <style>{styles}</style>
       <h2>🛠️ Admin Dashboard</h2>
+      <div
+        style={{ display: "flex", flexWrap: "wrap", gap: 16, marginTop: 16 }}>
+        {[
+          ["📚 Titles", books.length],
+          ["📦 Total Copies", books.reduce((s, b) => s + b.totalCopies, 0)],
+          ["✅ Available", books.reduce((s, b) => s + b.availableCopies, 0)],
+          [
+            "📖 Borrowed",
+            books.reduce((s, b) => s + b.totalCopies - b.availableCopies, 0),
+          ],
+        ].map(([label, value]) => (
+          <div
+            key={label}
+            className="card"
+            style={{ flex: "1 1 160px", textAlign: "center" }}>
+            <p>{label}</p>
+            <h2>{value}</h2>
+          </div>
+        ))}
+      </div>
 
       <div className="card" style={{ maxWidth: 420, marginTop: 16 }}>
         <h3 style={{ marginBottom: 12 }}>Add a Book</h3>
-        {["title", "author", "category", "totalCopies"].map((f) => (
+        {[
+          "title",
+          "author",
+          "category",
+          "totalCopies",
+          "coverUrl",
+          "description",
+        ].map((f) => (
           <input
             key={f}
             name={f}
             placeholder={f}
             type={f === "totalCopies" ? "number" : "text"}
-            value={form[f]}
+            value={form[f] || ""}
             onChange={change}
           />
         ))}
