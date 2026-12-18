@@ -49,4 +49,42 @@ const getBookReviews = async (req, res) => {
   }
 };
 
-module.exports = { addReview, getBookReviews };
+// GET /api/reviews/top/rated  -> top rated books
+const getTopRated = async (req, res) => {
+  try {
+    const top = await Review.aggregate([
+      {
+        $group: {
+          _id: "$book",
+          average: { $avg: "$rating" },
+          count: { $sum: 1 },
+        },
+      },
+      { $sort: { average: -1, count: -1 } },
+      { $limit: 4 },
+      {
+        $lookup: {
+          from: "books",
+          localField: "_id",
+          foreignField: "_id",
+          as: "book",
+        },
+      },
+      { $unwind: "$book" },
+      {
+        $project: {
+          _id: 0,
+          book: 1,
+          average: { $round: ["$average", 1] },
+          count: 1,
+        },
+      },
+    ]);
+
+    res.json(top);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+};
+
+module.exports = { addReview, getBookReviews, getTopRated };

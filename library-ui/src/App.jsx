@@ -12,6 +12,7 @@ export default function App() {
   const [books, setBooks] = useState([]);
   const [search, setSearch] = useState("");
   const [error, setError] = useState("");
+  const [topRated, setTopRated] = useState([]);
   const [showLogin, setShowLogin] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [entered, setEntered] = useState(
@@ -33,6 +34,13 @@ export default function App() {
   useEffect(() => {
     loadBooks();
   }, [search]);
+
+  useEffect(() => {
+    api
+      .get("/reviews/top/rated")
+      .then((res) => setTopRated(res.data))
+      .catch((err) => console.log(err));
+  }, []);
 
   const logout = () => {
     sessionStorage.clear();
@@ -100,7 +108,30 @@ export default function App() {
         </a>
       </section>
 
-      <div id="books" style={{ padding: "0 6%" }}>
+      {topRated.length > 0 && (
+        <section style={{ padding: "30px 6% 0" }}>
+          <h2>🏆 Top Rated Books</h2>
+          <div
+            style={{
+              display: "grid",
+              gap: 16,
+              marginTop: 16,
+              gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))",
+            }}>
+            {topRated.map((t) => (
+              <div className="card" key={t.book._id}>
+                <h3>{t.book.title}</h3>
+                <p>{t.book.author}</p>
+                <p style={{ marginTop: 8 }}>
+                  ⭐ {t.average} ({t.count}{" "}
+                  {t.count === 1 ? "review" : "reviews"})
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+      <div id="books" style={{ padding: "0 6%", marginTop: 30 }}>
         <input
           placeholder="🔍 Search by title or author..."
           value={search}
