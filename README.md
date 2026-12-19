@@ -7,6 +7,12 @@ A full-stack library management web app with a dark UI.
 **Live demo:** https://digital-library-ten-xi.vercel.app
 (The first load can take about 50 seconds while the free server wakes up.)
 
+## Screenshots
+
+![Home](screenshots/home.png)
+![Book details and reviews](screenshots/details.png)
+![Admin dashboard](screenshots/admin.png)
+
 ## Features
 
 ### Readers
