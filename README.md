@@ -1,3 +1,5 @@
+<!-- @format -->
+
 # 📚 Digital Library
 
 A full-stack library management web app with a dark UI.
@@ -6,14 +8,49 @@ A full-stack library management web app with a dark UI.
 (The first load can take about 50 seconds while the free server wakes up.)
 
 ## Features
-- **Readers:** register, log in, search books, borrow for 14 days, return books and set a borrow limit
-- **Admin:** add and delete books, and view all borrow records
-- **Security:** JWT authentication and role-based access
+
+### Readers
+
+- Register, log in and search books by title or author
+- View book covers and details
+- Borrow for 14 days, return books and stay within a borrow limit
+- Rate and review books (one review per book, which can be updated)
+- See the Top Rated Books section on the home page
+- Read online with a link on every book card
+
+### Admin
+
+- Add and delete books, including cover and read links
+- View all borrow records
+- Dashboard statistics: titles, copies, available and borrowed books, readers, reviews, overdue books and the top 3 most borrowed books
+
+### Security
+
+- JWT authentication
+- Role-based access (reader and admin)
 
 ## Tech Stack
+
 React (Vite), Axios, Node.js, Express, MongoDB Atlas
 
+**Deployment:** frontend on Vercel, backend on Render
+
+## API Routes
+
+| Method              | Route                    | Access    | Purpose                               |
+| ------------------- | ------------------------ | --------- | ------------------------------------- |
+| GET                 | `/api/books`             | Public    | List and search books                 |
+| GET                 | `/api/books/:id`         | Public    | Get one book                          |
+| POST / PUT / DELETE | `/api/books`             | Admin     | Add, update and delete books          |
+| GET                 | `/api/reviews/:bookId`   | Public    | Reviews of a book with average rating |
+| POST                | `/api/reviews/:bookId`   | Logged in | Add or update my review               |
+| GET                 | `/api/reviews/top/rated` | Public    | Top rated books                       |
+| GET                 | `/api/stats`             | Admin     | Dashboard statistics                  |
+
+Authentication and borrow routes are available under `/api/auth` and `/api/borrows`.
+
 ## Run Locally
+
 1. Backend: create `backend/.env` with `MONGO_URI` and `JWT_SECRET`, then run:
    ```
    cd backend
