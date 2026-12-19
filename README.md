@@ -25,6 +25,7 @@ A full-stack library management web app with a dark UI.
 - Rate and review books (one review per book, which can be updated)
 - See the Top Rated Books section on the home page
 - Read online with a link on every book card
+- Login is required to access the library, and the live demo needs an account (register to try it)
 
 ### Admin
 
