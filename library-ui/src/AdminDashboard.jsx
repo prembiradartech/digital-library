@@ -143,7 +143,7 @@ export default function AdminDashboard({ books, onChanged }) {
           </div>
         </>
       )}
-      <div className="card" style={{ maxWidth: 420, marginTop: 16 }}>
+      <div className="card" style={{ marginTop: 16 }}>
         <h3 style={{ marginBottom: 12 }}>Add a Book</h3>
         {[
           "title",
@@ -163,6 +163,7 @@ export default function AdminDashboard({ books, onChanged }) {
             onChange={change}
           />
         ))}
+
         <button className="btn" onClick={addBook}>
           Add Book
         </button>
