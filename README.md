@@ -63,3 +63,11 @@ Authentication and borrow routes are available under `/api/auth` and `/api/borro
    npm install
    npm run dev
    ```
+
+## Future Improvements
+
+- Email reminders for books that are due or overdue
+- Fine calculation and online payment for late returns
+- Read full books inside the app instead of opening an external link
+- Personal recommendations based on each reader's reviews and borrow history
+- Wishlist and reservation for books with no copies available

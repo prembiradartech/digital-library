@@ -57,6 +57,16 @@ export default function App() {
         }}
       />
     );
+  if (!user)
+    return (
+      <Login
+        onClose={() => {
+          sessionStorage.removeItem("entered");
+          setEntered(false);
+        }}
+        onLogin={(data) => setUser(data)}
+      />
+    );
 
   return (
     <>
