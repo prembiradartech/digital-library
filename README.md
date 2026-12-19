@@ -10,7 +10,9 @@ A full-stack library management web app with a dark UI.
 ## Screenshots
 
 ![Home](screenshots/home.png)
+
 ![Book details and reviews](screenshots/details.png)
+
 ![Admin dashboard](screenshots/admin.png)
 
 ## Features
