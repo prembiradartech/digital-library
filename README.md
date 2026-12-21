@@ -21,7 +21,11 @@ A full-stack library management web app with a dark UI.
 
 - Register, log in and search books by title or author
 - View book covers and details
-- Borrow for 14 days, return books and stay within a borrow limit
+- Login is required to access the library
+- Borrow for 7, 14, 21 or 30 days and stay within a borrow limit
+- See the rental charge for each book before borrowing (per day, per copy)
+- Track the return-by date, days left and late fine on My Books
+- View My Receipts: a 3D receipt card for every borrow
 - Rate and review books (one review per book, which can be updated)
 - See the Top Rated Books section on the home page
 - Read online with a link on every book card
@@ -31,6 +35,7 @@ A full-stack library management web app with a dark UI.
 
 - Add and delete books, including cover and read links
 - View all borrow records
+- View All Receipts from every reader, with search by reader, email or book
 - Dashboard statistics: titles, copies, available and borrowed books, readers, reviews, overdue books and the top 3 most borrowed books
 
 ### Security
