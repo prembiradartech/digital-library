@@ -80,7 +80,7 @@ export default function BookCard({ book, user, onLogin, onBorrowed }) {
   };
 
   return (
-    <div className="card">
+    <div className="card book-card">
       {book.coverUrl && !imageFailed ?
         <img
           src={book.coverUrl}

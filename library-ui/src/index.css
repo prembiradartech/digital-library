@@ -180,3 +180,49 @@ html {
 .dropdown-menu button:hover {
   background: rgba(167, 139, 250, 0.2);
 }
+.grid.book-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(460px, 100%), 1fr));
+}
+.book-card {
+  display: grid;
+  grid-template-columns: 38% 1fr;
+  column-gap: 18px;
+  row-gap: 0;
+  align-content: start;
+  justify-items: start;
+}
+.book-card > * {
+  grid-column: 2;
+}
+.book-card > :first-child {
+  grid-column: 1;
+  grid-row: 1 / span 20;
+  align-self: start;
+  height: 260px !important;
+}
+.book-card > input,
+.book-card > div {
+  justify-self: stretch;
+}
+.book-card > input {
+  margin: 6px 0 !important;
+}
+.book-card > .btn {
+  margin: 4px 0 !important;
+}
+.book-card button {
+  white-space: nowrap;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 600px) {
+  .book-card {
+    grid-template-columns: 1fr;
+  }
+  .book-card > * {
+    grid-column: 1;
+  }
+  .book-card > :first-child {
+    grid-row: auto;
+  }
+}

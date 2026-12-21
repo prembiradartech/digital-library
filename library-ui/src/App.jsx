@@ -7,7 +7,7 @@ import BookCard from "./BookCard";
 import MyBooks from "./MyBooks";
 import AdminDashboard from "./AdminDashboard";
 import Welcome from "./Welcome";
-
+import Receipts from "./Receipts";
 export default function App() {
   const [books, setBooks] = useState([]);
   const [search, setSearch] = useState("");
@@ -93,6 +93,9 @@ export default function App() {
                 {user?.role === "admin" && (
                   <a href="#admin">🛠️ Admin Dashboard</a>
                 )}
+                <a href="#receipts">
+                  🧾 {user.role === "admin" ? "All Receipts" : "My Receipts"}
+                </a>
                 {user && <button onClick={logout}>🚪 Logout</button>}
               </div>
             )}
@@ -150,7 +153,7 @@ export default function App() {
         {error && <p>{error}</p>}
       </div>
 
-      <div className="grid">
+      <div className="grid book-grid">
         {books.map((book) => (
           <BookCard
             key={book._id}
@@ -169,6 +172,7 @@ export default function App() {
       {user?.role === "admin" && (
         <AdminDashboard books={books} onChanged={loadBooks} />
       )}
+      <Receipts user={user} books={books} />
     </>
   );
 }
