@@ -13,6 +13,7 @@ const covers = {
 
 export default function BookCard({ book, user, onLogin, onBorrowed }) {
   const [quantity, setQuantity] = useState(1);
+  const [days, setDays] = useState(14);
   const [message, setMessage] = useState("");
   const [showDetails, setShowDetails] = useState(false);
   const [imageFailed, setImageFailed] = useState(false);
@@ -59,8 +60,11 @@ export default function BookCard({ book, user, onLogin, onBorrowed }) {
   const borrow = async () => {
     if (!user) return onLogin();
     try {
-      await api.post(`/borrows/${book._id}`, { quantity: Number(quantity) });
-      setMessage("✅ Borrowed for 14 days");
+      await api.post(`/borrows/${book._id}`, {
+        quantity: Number(quantity),
+        days,
+      });
+      setMessage(`✅ Borrowed for ${days} days`);
       onBorrowed();
     } catch (err) {
       setMessage(err.response?.data?.message || "Something went wrong");
@@ -232,6 +236,31 @@ export default function BookCard({ book, user, onLogin, onBorrowed }) {
             onChange={(e) => setQuantity(e.target.value)}
             style={{ margin: "12px 0" }}
           />
+          <div style={{ display: "flex", gap: 6, marginBottom: 10 }}>
+            {[7, 14, 21, 30].map((d) => (
+              <button
+                key={d}
+                type="button"
+                onClick={() => setDays(d)}
+                style={{
+                  flex: 1,
+                  padding: "8px 0",
+                  borderRadius: 999,
+                  border: "1px solid rgba(255,255,255,0.15)",
+                  background:
+                    days === d ?
+                      "linear-gradient(135deg, #7c3aed, #db2777)"
+                    : "#1a1530",
+                  color: "white",
+                  cursor: "pointer",
+                }}>
+                {d} days
+              </button>
+            ))}
+          </div>
+          <p style={{ marginBottom: 10 }}>
+            Charge: ₹{(book.ratePerDay ?? 2) * days * Number(quantity)}
+          </p>
           <button className="btn" onClick={borrow}>
             Borrow
           </button>

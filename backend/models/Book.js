@@ -13,9 +13,9 @@ const bookSchema = new mongoose.Schema(
     publishedYear: { type: Number },
     coverUrl: { type: String, default: "" },
     readUrl: { type: String, default: "" },
-    description: { type: String, default: "" },
     totalCopies: { type: Number, default: 3, min: 1 },
     availableCopies: { type: Number, default: 3, min: 0 },
+    ratePerDay: { type: Number, default: 2, min: 0 },
   },
   { timestamps: true },
 );

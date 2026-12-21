@@ -10,6 +10,11 @@ const borrowSchema = new mongoose.Schema(
     borrowDate: { type: Date, default: Date.now },
     dueDate: { type: Date, required: true },
     returnDate: { type: Date },
+    loanDays: { type: Number, default: 14 },
+    ratePerDay: { type: Number, default: 2 },
+    lateFinePerDay: { type: Number, default: 5 },
+    rentalCharge: { type: Number },
+    lateFine: { type: Number, default: 0 },
     status: {
       type: String,
       enum: ["borrowed", "returned"],

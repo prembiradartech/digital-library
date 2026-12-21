@@ -3,7 +3,9 @@
 const Borrow = require("../models/Borrow");
 const Book = require("../models/Book");
 
-const LOAN_DAYS = 14;
+const LOAN_OPTIONS = [7, 14, 21, 30];
+const LATE_FINE_PER_DAY = 5;
+const DAY_MS = 24 * 60 * 60 * 1000;
 
 // POST /api/borrows/:bookId   body: { "quantity": 2 }  (logged-in users)
 exports.borrowBook = async (req, res) => {
@@ -51,13 +53,23 @@ exports.borrowBook = async (req, res) => {
       });
     }
 
-    const dueDate = new Date(Date.now() + LOAN_DAYS * 24 * 60 * 60 * 1000);
+    const loanDays = req.body.days === undefined ? 14 : Number(req.body.days);
+    if (!LOAN_OPTIONS.includes(loanDays)) {
+      return res.status(400).json({ message: "Choose 7, 14, 21 or 30 days" });
+    }
+
+    const dueDate = new Date(Date.now() + loanDays * DAY_MS);
+    const ratePerDay = book.ratePerDay ?? 2;
 
     const borrow = await Borrow.create({
       user: req.user._id,
       book: book._id,
       quantity,
       dueDate,
+      loanDays,
+      ratePerDay,
+      lateFinePerDay: LATE_FINE_PER_DAY,
+      rentalCharge: ratePerDay * loanDays * quantity,
     });
 
     book.availableCopies -= quantity;
@@ -89,6 +101,14 @@ exports.returnBook = async (req, res) => {
 
     borrow.status = "returned";
     borrow.returnDate = new Date();
+    const daysLate = Math.max(
+      0,
+      Math.ceil((borrow.returnDate - borrow.dueDate) / DAY_MS),
+    );
+    borrow.lateFine =
+      daysLate *
+      (borrow.lateFinePerDay ?? LATE_FINE_PER_DAY) *
+      (borrow.quantity || 1);
     await borrow.save();
 
     await Book.findByIdAndUpdate(borrow.book, {
