@@ -372,3 +372,50 @@ html {
   border: 1px solid #ef4444;
   color: #fca5a5;
 }
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(8, 4, 20, 0.7);
+  backdrop-filter: blur(4px);
+}
+
+.popup-box {
+  width: 100%;
+  max-width: 380px;
+  padding: 28px;
+  text-align: center;
+  color: #fff;
+  background: #1a1030;
+  border: 2px solid #7c3aed;
+  border-radius: 24px;
+  box-shadow: 0 16px 40px rgba(124, 58, 237, 0.45);
+}
+
+.popup-box h3 {
+  color: #fbbf24;
+  margin-bottom: 14px;
+}
+
+.popup-box p {
+  margin-bottom: 22px;
+}
+
+.popup-ok {
+  padding: 12px 42px;
+  border: none;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: linear-gradient(90deg, #7c3aed, #db2777);
+}
+
+.popup-ok:hover {
+  box-shadow: 0 6px 18px rgba(219, 39, 119, 0.5);
+}

@@ -155,6 +155,11 @@ exports.markPaid = async (req, res) => {
       return res.status(404).json({ message: "Borrow record not found" });
     }
 
+    if (borrow.status !== "returned") {
+      return res
+        .status(400)
+        .json({ message: "Return the book before marking it paid" });
+    }
     if (borrow.paid) {
       return res.status(400).json({ message: "Already marked as paid" });
     }

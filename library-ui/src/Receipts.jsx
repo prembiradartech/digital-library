@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import api from "./api";
+import showPopup from "./showPopup";
 
 const date = (d) => (d ? new Date(d).toLocaleDateString("en-IN") : "-");
 
@@ -73,7 +74,7 @@ export default function Receipts({ user, books }) {
         ),
       );
     } catch (err) {
-      setError(err.response?.data?.message || "Could not mark as paid");
+      showPopup(err.response?.data?.message || "Could not mark as paid");
     }
   };
   const receipts = borrows

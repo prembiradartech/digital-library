@@ -37,6 +37,7 @@ A full-stack library management web app with a dark UI.
 - View all borrow records
 - View All Receipts from every reader, with search by reader, email or book
 - Dashboard statistics: titles, copies, available and borrowed books, readers, reviews, overdue books and the top 3 most borrowed books
+- Mark receipts as Paid at the counter, and readers see Paid or Unpaid on their receipts
 
 ### Security
 
