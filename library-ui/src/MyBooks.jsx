@@ -47,6 +47,18 @@ export default function MyBooks({ books, onReturned }) {
     }
   };
 
+  const alerts = borrows
+    .map((b) => {
+      const qty = b.quantity || 1;
+      const diff = Math.ceil(
+        (new Date(b.dueDate) - Date.now()) / (24 * 60 * 60 * 1000),
+      );
+      const daysLate = Math.max(0, -diff);
+      const fine = daysLate * (b.lateFinePerDay ?? 5) * qty;
+      return { b, diff, daysLate, fine };
+    })
+    .filter((a) => a.daysLate > 0 || a.diff <= 2)
+    .sort((x, y) => x.diff - y.diff);
   return (
     <section id="mybooks" style={{ padding: "30px 6%" }}>
       <h2>📘 My Books</h2>
@@ -64,6 +76,26 @@ export default function MyBooks({ books, onReturned }) {
         </button>
       </div>
       {message && <p style={{ marginTop: 10 }}>{message}</p>}
+      {alerts.length > 0 && (
+        <div className="alert-box">
+          {alerts.map(({ b, diff, daysLate, fine }) => (
+            <div
+              key={b._id}
+              className={"alert-item " + (daysLate > 0 ? "late" : "soon")}>
+              {daysLate > 0 ?
+                <span>
+                  ⚠️ <b>{b.book?.title || "Removed book"}</b> is {daysLate}{" "}
+                  day(s) late. Fine so far: ₹{fine}
+                </span>
+              : <span>
+                  📅 <b>{b.book?.title || "Removed book"}</b> is due{" "}
+                  {diff <= 0 ? "today" : `in ${diff} day(s)`}
+                </span>
+              }
+            </div>
+          ))}
+        </div>
+      )}
 
       {borrows.length > 0 && (
         <a

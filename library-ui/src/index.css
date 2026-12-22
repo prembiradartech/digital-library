@@ -348,3 +348,27 @@ html {
   left: 0;
   right: auto;
 }
+.alert-box {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.alert-item {
+  padding: 14px 20px;
+  border-radius: 16px;
+  font-weight: 500;
+}
+
+.alert-item.soon {
+  background: rgba(245, 158, 11, 0.15);
+  border: 1px solid #f59e0b;
+  color: #fcd34d;
+}
+
+.alert-item.late {
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid #ef4444;
+  color: #fca5a5;
+}
