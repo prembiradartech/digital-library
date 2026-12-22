@@ -29,7 +29,9 @@ A full-stack library management web app with a dark UI.
 - Rate and review books (one review per book, which can be updated)
 - See the Top Rated Books section on the home page
 - Read online with a link on every book card
-- Login is required to access the library, and the live demo needs an account (register to try it)
+- Save books to My Wishlist, with a saved-book count in the menu
+- Get reminders for late and due soon books, highlighted in red and yellow on My Books
+- The live demo needs an account (register to try it)
 
 ### Admin
 
@@ -61,6 +63,8 @@ React (Vite), Axios, Node.js, Express, MongoDB Atlas
 | POST                | `/api/reviews/:bookId`   | Logged in | Add or update my review               |
 | GET                 | `/api/reviews/top/rated` | Public    | Top rated books                       |
 | GET                 | `/api/stats`             | Admin     | Dashboard statistics                  |
+| GET                 | `/api/wishlist`          | Logged in | View my wishlist                      |
+| POST / DELETE       | `/api/wishlist/:bookId`  | Logged in | Save or remove a book                 |
 
 Authentication and borrow routes are available under `/api/auth` and `/api/borrows`.
 
@@ -82,7 +86,7 @@ Authentication and borrow routes are available under `/api/auth` and `/api/borro
 ## Future Improvements
 
 - Email reminders for books that are due or overdue
-- Fine calculation and online payment for late returns
+- Online payment for rental charges and late fines
 - Read full books inside the app instead of opening an external link
 - Personal recommendations based on each reader's reviews and borrow history
-- Wishlist and reservation for books with no copies available
+- Reservation for books with no copies available

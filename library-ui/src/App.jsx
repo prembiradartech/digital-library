@@ -146,7 +146,7 @@ export default function App() {
                   <a href="#mybooks">📘 My Books</a>
                 )}
                 {user && user.role !== "admin" && (
-                  <a href="#wishlist">❤️ My Wishlist</a>
+                  <a href="#wishlist">❤️ My Wishlist ({wishlist.length})</a>
                 )}
                 {user?.role === "admin" && (
                   <a href="#admin">🛠️ Admin Dashboard</a>
