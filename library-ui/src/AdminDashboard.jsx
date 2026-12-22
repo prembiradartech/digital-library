@@ -159,6 +159,11 @@ export default function AdminDashboard({ books, onChanged }) {
             name={f}
             placeholder={f}
             type={f === "totalCopies" ? "number" : "text"}
+            min={f === "totalCopies" ? 1 : undefined}
+            onKeyDown={(e) => {
+              if (f === "totalCopies" && ["-", "+", "e", "E"].includes(e.key))
+                e.preventDefault();
+            }}
             value={form[f] || ""}
             onChange={change}
           />
