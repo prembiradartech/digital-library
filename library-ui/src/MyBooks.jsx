@@ -118,7 +118,15 @@ export default function MyBooks({ books, onReturned }) {
           const fine = daysLate * (b.lateFinePerDay ?? 5) * qty;
 
           return (
-            <div className="card" key={b._id}>
+            <div
+              className="card"
+              key={b._id}
+              style={
+                daysLate > 0 ? { border: "2px solid #ef4444" }
+                : diff <= 2 ?
+                  { border: "2px solid #fbbf24" }
+                : undefined
+              }>
               <h3>{b.book?.title || "Removed book"}</h3>
               <p>Copies: {qty}</p>
               <p>
