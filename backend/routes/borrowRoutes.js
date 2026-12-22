@@ -6,6 +6,7 @@ const {
   returnBook,
   getMyBorrows,
   getAllBorrows,
+  markPaid,
 } = require("../controllers/borrowController");
 const { protect, adminOnly } = require("../middleware/authMiddleware");
 
@@ -15,5 +16,6 @@ router.get("/", protect, adminOnly, getAllBorrows);
 router.get("/my", protect, getMyBorrows);
 router.post("/:bookId", protect, borrowBook);
 router.put("/:id/return", protect, returnBook);
+router.put("/:id/pay", protect, adminOnly, markPaid);
 
 module.exports = router;

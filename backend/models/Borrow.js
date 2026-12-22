@@ -15,6 +15,8 @@ const borrowSchema = new mongoose.Schema(
     lateFinePerDay: { type: Number, default: 5 },
     rentalCharge: { type: Number },
     lateFine: { type: Number, default: 0 },
+    paid: { type: Boolean, default: false },
+    paidAt: { type: Date },
     status: {
       type: String,
       enum: ["borrowed", "returned"],

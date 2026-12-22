@@ -64,6 +64,18 @@ export default function Receipts({ user, books }) {
       .catch(() => setError("Could not load receipts. Please log in again."));
   }, [isAdmin, books]);
 
+  const markPaid = async (id) => {
+    try {
+      const res = await api.put(`/borrows/${id}/pay`);
+      setBorrows((list) =>
+        list.map((b) =>
+          b._id === id ? { ...b, paid: true, paidAt: res.data.paidAt } : b,
+        ),
+      );
+    } catch (err) {
+      setError(err.response?.data?.message || "Could not mark as paid");
+    }
+  };
   const receipts = borrows
     .map((b) => {
       const qty = b.quantity || 1;
@@ -120,8 +132,15 @@ export default function Receipts({ user, books }) {
                   Receipt #{r._id.slice(-6).toUpperCase()}
                 </small>
                 <div style={{ marginTop: 6 }}>{r.status}</div>
+                <div
+                  style={{
+                    marginTop: 6,
+                    fontWeight: "bold",
+                    color: r.paid ? "#86efac" : "#fcd34d",
+                  }}>
+                  {r.paid ? "✅ Paid" : "⏳ Unpaid"}
+                </div>
               </div>
-
               {isAdmin && (
                 <Section
                   title="READER"
@@ -157,6 +176,14 @@ export default function Receipts({ user, books }) {
                 <span>TOTAL</span>
                 <span>₹{r.charge + r.fine}</span>
               </div>
+              {isAdmin && !r.paid && (
+                <button
+                  className="btn"
+                  style={{ flex: "1 1 100%" }}
+                  onClick={() => markPaid(r._id)}>
+                  💰 Mark as Paid
+                </button>
+              )}{" "}
               <div className="rc-code" />
             </div>
           </div>

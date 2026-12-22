@@ -147,3 +147,24 @@ exports.getAllBorrows = async (req, res) => {
     res.status(500).json({ message: error.message });
   }
 };
+// PUT /api/borrows/:id/pay  (admin only)
+exports.markPaid = async (req, res) => {
+  try {
+    const borrow = await Borrow.findById(req.params.id);
+    if (!borrow) {
+      return res.status(404).json({ message: "Borrow record not found" });
+    }
+
+    if (borrow.paid) {
+      return res.status(400).json({ message: "Already marked as paid" });
+    }
+
+    borrow.paid = true;
+    borrow.paidAt = new Date();
+    await borrow.save();
+
+    res.json(borrow);
+  } catch (error) {
+    res.status(400).json({ message: "Invalid borrow id" });
+  }
+};
