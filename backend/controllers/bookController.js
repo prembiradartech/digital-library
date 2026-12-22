@@ -13,7 +13,14 @@ exports.createBook = async (req, res) => {
         .json({ message: "Title, author and category are required" });
     }
 
-    const copies = totalCopies || 3;
+    const copies =
+      totalCopies === undefined || totalCopies === "" ? 3 : Number(totalCopies);
+
+    if (!Number.isInteger(copies) || copies < 1) {
+      return res
+        .status(400)
+        .json({ message: "Total copies must be a whole number, 1 or more" });
+    }
 
     const book = await Book.create({
       ...req.body,
@@ -64,6 +71,26 @@ exports.getBookById = async (req, res) => {
 // PUT /api/books/:id  (admin only)
 exports.updateBook = async (req, res) => {
   try {
+    const { totalCopies, availableCopies } = req.body;
+
+    if (
+      totalCopies !== undefined &&
+      (!Number.isInteger(Number(totalCopies)) || Number(totalCopies) < 1)
+    ) {
+      return res
+        .status(400)
+        .json({ message: "Total copies must be a whole number, 1 or more" });
+    }
+
+    if (
+      availableCopies !== undefined &&
+      (!Number.isInteger(Number(availableCopies)) ||
+        Number(availableCopies) < 0)
+    ) {
+      return res
+        .status(400)
+        .json({ message: "Available copies cannot be negative" });
+    }
     const book = await Book.findByIdAndUpdate(req.params.id, req.body, {
       returnDocument: "after",
       runValidators: true,
