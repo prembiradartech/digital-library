@@ -15,6 +15,15 @@ export default function App() {
   const [topRated, setTopRated] = useState([]);
   const [showLogin, setShowLogin] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [category, setCategory] = useState("All");
+  const [sortBy, setSortBy] = useState("none");
+  const [sortOpen, setSortOpen] = useState(false);
+  const sortOptions = [
+    { value: "none", label: "Sort: Default" },
+    { value: "title", label: "Title A-Z" },
+    { value: "rating", label: "Top rated" },
+    { value: "available", label: "Most available" },
+  ];
   const [entered, setEntered] = useState(
     () => sessionStorage.getItem("entered") === "yes",
   );
@@ -41,6 +50,25 @@ export default function App() {
       .then((res) => setTopRated(res.data))
       .catch((err) => console.log(err));
   }, []);
+
+  const categories = [
+    "All",
+    ...new Set(books.map((b) => b.category).filter(Boolean)),
+  ];
+
+  const visibleBooks = books
+    .filter((b) => category === "All" || b.category === category)
+    .sort((a, b) => {
+      if (sortBy === "title") return a.title.localeCompare(b.title);
+      if (sortBy === "available")
+        return (b.availableCopies || 0) - (a.availableCopies || 0);
+      if (sortBy === "rating") {
+        const ra = topRated.find((t) => t.book._id === a._id)?.average || 0;
+        const rb = topRated.find((t) => t.book._id === b._id)?.average || 0;
+        return rb - ra;
+      }
+      return 0;
+    });
 
   const logout = () => {
     sessionStorage.clear();
@@ -151,10 +179,54 @@ export default function App() {
           onChange={(e) => setSearch(e.target.value)}
         />
         {error && <p>{error}</p>}
+        <div className="category-panel">
+          <h3 className="panel-title">📂 Browse by Category</h3>
+          <div className="category-list">
+            {categories.map((c) => (
+              <button
+                key={c}
+                className={
+                  "btn category-btn" + (category === c ? " active" : "")
+                }
+                onClick={() => setCategory(c)}>
+                {c}
+              </button>
+            ))}
+          </div>
+
+          <div className="sort-row">
+            <span className="sort-label">Sort by</span>
+            <div className="sort-wrap">
+              <button
+                className="sort-select"
+                onClick={() => setSortOpen(!sortOpen)}
+                onBlur={() => setSortOpen(false)}>
+                {sortOptions.find((o) => o.value === sortBy).label}
+              </button>
+              {sortOpen && (
+                <div className="sort-menu">
+                  {sortOptions.map((o) => (
+                    <div
+                      key={o.value}
+                      className={
+                        "sort-item" + (sortBy === o.value ? " active" : "")
+                      }
+                      onMouseDown={() => {
+                        setSortBy(o.value);
+                        setSortOpen(false);
+                      }}>
+                      {o.label}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
       </div>
 
       <div className="grid book-grid">
-        {books.map((book) => (
+        {visibleBooks.map((book) => (
           <BookCard
             key={book._id}
             book={book}
