@@ -16,6 +16,7 @@ const userSchema = new mongoose.Schema(
     password: { type: String, required: true, minlength: 6 },
     role: { type: String, enum: ["reader", "admin"], default: "reader" },
     borrowLimit: { type: Number, default: 3, min: 1 },
+    wishlist: [{ type: mongoose.Schema.Types.ObjectId, ref: "Book" }],
   },
   { timestamps: true },
 );

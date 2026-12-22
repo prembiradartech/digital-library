@@ -11,7 +11,14 @@ const covers = {
   "Self Help": "linear-gradient(135deg, #22c55e, #064e3b)",
 };
 
-export default function BookCard({ book, user, onLogin, onBorrowed }) {
+export default function BookCard({
+  book,
+  user,
+  onLogin,
+  onBorrowed,
+  saved,
+  onToggleWishlist,
+}) {
   const [quantity, setQuantity] = useState(1);
   const [days, setDays] = useState(14);
   const [message, setMessage] = useState("");
@@ -105,6 +112,14 @@ export default function BookCard({ book, user, onLogin, onBorrowed }) {
         </div>
       }
 
+      {user?.role !== "admin" && onToggleWishlist && (
+        <button
+          className="btn"
+          style={{ margin: "0 0 12px 0" }}
+          onClick={() => (user ? onToggleWishlist(book._id) : onLogin())}>
+          {saved ? "❤️ Saved" : "🤍 Add to Wishlist"}
+        </button>
+      )}
       <h3>{book.title}</h3>
       <p>{book.author}</p>
       <p>{book.category}</p>

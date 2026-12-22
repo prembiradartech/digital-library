@@ -2,12 +2,14 @@
 
 import { useEffect, useState } from "react";
 import api from "./api";
+import showPopup from "./showPopup";
 import Login from "./Login";
 import BookCard from "./BookCard";
 import MyBooks from "./MyBooks";
 import AdminDashboard from "./AdminDashboard";
 import Welcome from "./Welcome";
 import Receipts from "./Receipts";
+import Wishlist from "./Wishlist";
 export default function App() {
   const [books, setBooks] = useState([]);
   const [search, setSearch] = useState("");
@@ -18,6 +20,34 @@ export default function App() {
   const [category, setCategory] = useState("All");
   const [sortBy, setSortBy] = useState("none");
   const [sortOpen, setSortOpen] = useState(false);
+  const [user, setUser] = useState(() =>
+    JSON.parse(sessionStorage.getItem("user")),
+  );
+  const [wishlist, setWishlist] = useState([]);
+
+  useEffect(() => {
+    if (!user || user.role === "admin") {
+      setWishlist([]);
+      return;
+    }
+    api
+      .get("/wishlist")
+      .then((res) => setWishlist(res.data.map((b) => b._id)))
+      .catch(() => setWishlist([]));
+  }, [user]);
+
+  const toggleWishlist = async (id) => {
+    const saved = wishlist.includes(id);
+    try {
+      if (saved) await api.delete(`/wishlist/${id}`);
+      else await api.post(`/wishlist/${id}`);
+      setWishlist((list) =>
+        saved ? list.filter((x) => x !== id) : [...list, id],
+      );
+    } catch (err) {
+      showPopup(err.response?.data?.message || "Could not update wishlist");
+    }
+  };
   const sortOptions = [
     { value: "none", label: "Sort: Default" },
     { value: "title", label: "Title A-Z" },
@@ -26,9 +56,6 @@ export default function App() {
   ];
   const [entered, setEntered] = useState(
     () => sessionStorage.getItem("entered") === "yes",
-  );
-  const [user, setUser] = useState(() =>
-    JSON.parse(sessionStorage.getItem("user")),
   );
 
   const loadBooks = () =>
@@ -118,12 +145,17 @@ export default function App() {
                 {user && user.role !== "admin" && (
                   <a href="#mybooks">📘 My Books</a>
                 )}
+                {user && user.role !== "admin" && (
+                  <a href="#wishlist">❤️ My Wishlist</a>
+                )}
                 {user?.role === "admin" && (
                   <a href="#admin">🛠️ Admin Dashboard</a>
                 )}
-                <a href="#receipts">
-                  🧾 {user.role === "admin" ? "All Receipts" : "My Receipts"}
-                </a>
+                {user && (
+                  <a href="#receipts">
+                    🧾 {user.role === "admin" ? "All Receipts" : "My Receipts"}
+                  </a>
+                )}
                 {user && <button onClick={logout}>🚪 Logout</button>}
               </div>
             )}
@@ -228,6 +260,8 @@ export default function App() {
       <div className="grid book-grid">
         {visibleBooks.map((book) => (
           <BookCard
+            saved={wishlist.includes(book._id)}
+            onToggleWishlist={toggleWishlist}
             key={book._id}
             book={book}
             user={user}
@@ -239,6 +273,9 @@ export default function App() {
 
       {user && user.role !== "admin" && (
         <MyBooks key={user._id} books={books} onReturned={loadBooks} />
+      )}
+      {user && user.role !== "admin" && (
+        <Wishlist wishlist={wishlist} onRemove={toggleWishlist} />
       )}
 
       {user?.role === "admin" && (
